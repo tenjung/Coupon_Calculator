@@ -45,7 +45,7 @@ export function DiscountPanel() {
             <Label htmlFor="sk-toggle" className="text-xs font-bold text-foreground cursor-pointer block">
               📱 SKT 멤버십 10% 할인
             </Label>
-            <p className="text-[10px] text-muted-foreground mt-0.5">쿠폰 차감 후 잔액에 적용</p>
+            <p className="text-[10px] text-muted-foreground mt-0.5">음료 총액 10% 고정 할인 → 이후 쿠폰 적용</p>
           </div>
           <Switch
             id="sk-toggle"

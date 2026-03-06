@@ -73,21 +73,21 @@ export const useCalculatorStore = create<CalculatorState>((set, get) => ({
     const state = get();
     if (!state.isSkMembership) return 0;
     
+    // 메가커피 SKT 멤버십: 음료 총액의 10%를 먼저 고정 할인
+    // (쿠폰과 무관하게 총액 기준으로 계산)
     const totalDrinkPrice = state.getTotalDrinkPrice();
-    const totalCouponDiscount = state.getTotalCouponDiscount();
-    
-    // 메가커피 방식: 음료 총액에서 쿠폰을 먼저 차감 후 남은 금액에 대해 10% 할인
-    const remainingAmount = Math.max(0, totalDrinkPrice - totalCouponDiscount);
-    return Math.floor(remainingAmount * 0.1);
+    return Math.floor(totalDrinkPrice * 0.1);
   },
 
   getFinalPrice: () => {
     const state = get();
     const totalDrinkPrice = state.getTotalDrinkPrice();
-    const totalCouponDiscount = state.getTotalCouponDiscount();
     const membershipDiscount = state.getMembershipDiscount();
+    const totalCouponDiscount = state.getTotalCouponDiscount();
     
-    const finalPrice = totalDrinkPrice - totalCouponDiscount - membershipDiscount;
-    return Math.max(0, finalPrice); // 음수가 되지 않도록 방지
+    // 순서: 음료총액 → SKT 10% 먼저 차감 → 쿠폰 차감
+    const afterMembership = totalDrinkPrice - membershipDiscount;
+    const finalPrice = afterMembership - totalCouponDiscount;
+    return Math.max(0, finalPrice); // 음수 방지
   }
 }));

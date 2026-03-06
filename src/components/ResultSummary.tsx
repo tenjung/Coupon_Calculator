@@ -41,18 +41,21 @@ export function ResultSummary() {
 
         {/* 내역 rows */}
         <div className="flex flex-col gap-2.5">
-          {[
-            { label: "선택된 음료 총액", value: `${totalDrink.toLocaleString()}원`, highlight: false },
-            { label: "쿠폰 할인", value: `-${totalCoupon.toLocaleString()}원`, highlight: totalCoupon > 0 },
-            { label: "SKT 멤버십 (10%)", value: `-${membershipDiscount.toLocaleString()}원`, highlight: membershipDiscount > 0 },
-          ].map(({ label, value, highlight }) => (
-            <div key={label} className="flex items-center justify-between">
-              <span className="text-xs text-muted-foreground">{label}</span>
-              <span className={`text-sm font-bold ${highlight ? "text-foreground" : "text-foreground"}`}>
-                {value}
-              </span>
-            </div>
-          ))}
+          <div className="flex items-center justify-between">
+            <span className="text-xs text-muted-foreground">선택된 음료 총액</span>
+            <span className="text-sm font-bold text-foreground">{totalDrink.toLocaleString()}원</span>
+          </div>
+
+          <div className="flex items-center justify-between">
+            <span className="text-xs text-muted-foreground">SKT 멤버십 (음료총액 × 10%)</span>
+            <span className="text-sm font-bold text-foreground">-{membershipDiscount.toLocaleString()}원</span>
+          </div>
+
+          <div className="flex items-center justify-between">
+            <span className="text-xs text-muted-foreground">모바일 쿠폰 할인</span>
+            <span className="text-sm font-bold text-foreground">-{totalCoupon.toLocaleString()}원</span>
+          </div>
+
         </div>
 
         <Separator />
